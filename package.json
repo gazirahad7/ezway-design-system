@@ -1,0 +1,12 @@
+{
+  "name": "ezway-design-system",
+  "version": "1.0.0",
+  "description": "eZWay Design System — Tailwind v4 CSS source",
+  "scripts": {
+    "dev": "npx @tailwindcss/cli -i ./src/ez.css -o ./dist/ez.css --watch",
+    "build": "npx @tailwindcss/cli -i ./src/ez.css -o ./dist/ez.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0"
+  }
+}

@@ -1,0 +1,5 @@
+node_modules/
+
+# dist/ is committed so WP theme always has a ready-to-deploy CSS file.
+# To exclude it during prototyping, uncomment the line below:
+# dist/

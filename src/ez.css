@@ -1,0 +1,241 @@
+/* ================================================================
+   eZWay Design System — Source CSS
+   ----------------------------------------------------------------
+   Single source of truth for all design tokens + components.
+
+   BUILD:   npm run build   →  dist/ez.css  (minified, tree-shaken)
+   WATCH:   npm run dev     →  dist/ez.css  (live, for any HTML page)
+   WP USE:  wp_enqueue_style('ezway', get_template_directory_uri()
+              . '/assets/css/ez.css');
+
+   Tailwind v4 — config is pure CSS (@theme), no tailwind.config.js
+   ================================================================ */
+
+@import "tailwindcss";
+
+/* ── Tell the CLI where to scan for class names ── */
+@source "../index.html";
+@source "../*.html";
+@source "../pages/**/*.html";
+
+/* ================================================================
+   DESIGN TOKENS  (@theme → Tailwind utility classes auto-generated)
+   ================================================================ */
+
+@theme {
+  /* ── Golden palette ── */
+  --color-golden-dk: #c9930a;
+  --color-golden-mid: #e6c153;
+  --color-golden-lt: #f5ea85;
+  --color-golden-text: #e3bb45;
+  --color-golden-glow: rgba(230, 193, 83, 0.15);
+  --color-golden-border: rgba(230, 193, 83, 0.22);
+
+  /* ── Dark backgrounds ── */
+  --color-ez-dark: #07090d;
+  --color-ez-dark2: #0e1118;
+  --color-ez-mid: #161d2b;
+  --color-ez-mid2: #1e2737;
+  --color-ez-surface: #232d40;
+
+  /* ── Neutrals ── */
+  --color-ez-border: rgba(255, 255, 255, 0.07);
+  --color-ez-muted: #8a94a8;
+  --color-ez-muted2: #5a6275;
+  --color-ez-white: #ffffff;
+  --color-ez-light: #f0f2f7;
+
+  /* ── Font ── */
+  --font-sans: "Poppins", sans-serif;
+
+  /* ── Fluid type scale  (font-size + line-height) ── */
+  --text-ez-h1: clamp(48px, 10.5vw, 150px);
+  --text-ez-h1--line-height: clamp(62px, 13.2vw, 190px);
+  --text-ez-h2: clamp(32px, 5vw, 72px);
+  --text-ez-h2--line-height: clamp(40px, 6.25vw, 90px);
+  --text-ez-h3: clamp(28px, 4.2vw, 60px);
+  --text-ez-h3--line-height: clamp(36px, 5.4vw, 78px);
+  --text-ez-h4: clamp(24px, 3.3vw, 48px);
+  --text-ez-h4--line-height: clamp(32px, 4.3vw, 62px);
+  --text-ez-h5: clamp(20px, 2.5vw, 36px);
+  --text-ez-h5--line-height: clamp(26px, 3.2vw, 46px);
+  --text-ez-h6: clamp(16px, 1.7vw, 24px);
+  --text-ez-h6--line-height: clamp(22px, 2.2vw, 32px);
+
+  --text-ez-xxl: 24px;
+  --text-ez-xxl--line-height: 36px;
+  --text-ez-xl: 20px;
+  --text-ez-xl--line-height: 30px;
+  --text-ez-lg: 18px;
+  --text-ez-lg--line-height: 28px;
+  --text-ez-md: 16px;
+  --text-ez-md--line-height: 26px;
+  --text-ez-sm: 14px;
+  --text-ez-sm--line-height: 22px;
+  --text-ez-xs: 12px;
+  --text-ez-xs--line-height: 18px;
+
+  /* ── Border radius ── */
+  --radius-ez: 8px;
+  --radius-ez-lg: 16px;
+  --radius-ez-xl: 24px;
+
+  /* ── Shadows ── */
+  --shadow-gold: 0 0 48px rgba(230, 193, 83, 0.18);
+  --shadow-card: 0 24px 64px rgba(0, 0, 0, 0.55);
+  --shadow-nav:
+    0 1px 0 rgba(230, 193, 83, 0.15), 0 12px 40px rgba(0, 0, 0, 0.45);
+
+  /* ── Easing ── */
+  --ease-ez: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-ez-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-ez-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── Custom breakpoints ── */
+  --breakpoint-xs: 480px;
+  --breakpoint-2xl: 1440px;
+}
+
+/* ================================================================
+   BASE STYLES
+   ================================================================ */
+
+@layer base {
+  /* Gradient CSS vars — cannot live inside @theme */
+  :root {
+    --ez-golden: linear-gradient(
+      100deg,
+      #c9930a 0%,
+      #f5d870 40%,
+      #e6c153 70%,
+      #c9930a 100%
+    );
+    --ez-golden-shine: linear-gradient(
+      90deg,
+      #e7c255 0%,
+      #faf0a0 50%,
+      #e6c153 100%
+    );
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans bg-ez-dark text-ez-white antialiased overflow-x-hidden;
+    line-height: 1.65;
+  }
+
+  a {
+    @apply text-inherit no-underline;
+  }
+
+  ul {
+    list-style: none;
+  }
+}
+
+/* ================================================================
+   COMPONENT CLASSES
+   Add new shared components here — available on every page.
+   ================================================================ */
+
+@layer components {
+  /* ── Gradient text ── */
+  .ez-gold-text {
+    background: var(--ez-golden-shine);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* ── Heading scale ── */
+  .ez-h-1 {
+    @apply text-ez-h1 font-bold    text-ez-white;
+    letter-spacing: -0.035em;
+  }
+  .ez-h-2 {
+    @apply text-ez-h2 font-bold    text-ez-white;
+    letter-spacing: -0.025em;
+  }
+  .ez-h-3 {
+    @apply text-ez-h3 font-medium  text-ez-white;
+    letter-spacing: -0.02em;
+  }
+  .ez-h-4 {
+    @apply text-ez-h4 font-semibold text-ez-white;
+    letter-spacing: -0.015em;
+  }
+  .ez-h-5 {
+    @apply text-ez-h5 font-semibold text-ez-white;
+    letter-spacing: -0.01em;
+  }
+  .ez-h-6 {
+    @apply text-ez-h6 font-semibold text-ez-white;
+  }
+
+  /* ── Body text scale ── */
+  .ez-text-xxl {
+    @apply text-ez-xxl font-normal text-ez-muted;
+  }
+  .ez-text-xl {
+    @apply text-ez-xl  font-normal text-ez-muted;
+  }
+  .ez-text-lg {
+    @apply text-ez-lg  font-normal text-ez-muted;
+  }
+  .ez-text-md {
+    @apply text-ez-md  font-normal text-ez-muted;
+  }
+  .ez-text-sm {
+    @apply text-ez-sm  font-normal text-ez-muted;
+  }
+  .ez-text-xs {
+    @apply text-ez-xs  font-normal text-ez-muted2;
+  }
+  .ez-text-gold {
+    @apply text-golden-text;
+  }
+
+  /* ── Surfaces ── */
+  .ez-glass {
+    @apply bg-ez-dark/80 backdrop-blur-xl border border-ez-border;
+  }
+  .ez-card {
+    @apply bg-ez-surface rounded-[var(--radius-ez-lg)] border border-ez-border shadow-card;
+  }
+  .ez-glow-border {
+    @apply border border-golden-border shadow-gold;
+  }
+
+  /* ── Buttons ── */
+  .ez-btn {
+    @apply inline-flex items-center gap-2 font-semibold rounded-[var(--radius-ez)]
+           transition-all duration-200 cursor-pointer select-none whitespace-nowrap;
+    padding: 12px 28px;
+    font-size: var(--text-ez-md);
+  }
+  .ez-btn--gold {
+    background: var(--ez-golden);
+    @apply text-ez-dark font-bold shadow-gold
+           hover:shadow-[0_0_64px_rgba(230,193,83,0.35)] hover:-translate-y-0.5;
+  }
+  .ez-btn--outline {
+    @apply bg-transparent text-golden-text border border-golden-border
+           hover:bg-golden-glow hover:border-golden-mid hover:-translate-y-0.5;
+  }
+  .ez-btn--dark {
+    @apply bg-ez-mid text-ez-white border border-ez-border
+           hover:border-golden-border hover:bg-ez-mid2
+           hover:text-golden-text hover:-translate-y-0.5;
+  }
+  .ez-btn--sm {
+    @apply text-ez-sm;
+    padding: 8px 18px;
+  }
+  .ez-btn--lg {
+    @apply text-ez-h6;
+    padding: 16px 36px;
+  }
+}

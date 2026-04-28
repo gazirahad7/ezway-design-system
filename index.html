@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>eZWay Design System — Component Preview</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Lucide Icons (Tailwind-ecosystem, SVG-based, no Bootstrap dependency) -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         CSS MODE — choose one:
+
+         A) CDN MODE  ← active now  (no build step, great for prototyping)
+            Tailwind compiles in the browser from the <style> block below.
+            Source of truth:  <style type="text/tailwindcss">  ↓
+
+         B) BUILD MODE  (production / WordPress)
+            1. Run:  npm install
+            2. Run:  npm run dev   ← watch mode, rebuilds on save
+                  or npm run build ← one-off minified build
+            3. Swap the CDN block for:
+               <link rel="stylesheet" href="dist/ez.css">
+            Design system source:  src/ez.css  (identical tokens)
+
+         WordPress enqueue (functions.php):
+            wp_enqueue_style('ezway', get_template_directory_uri()
+              . '/assets/css/ez.css', [], '1.0.0');
+         ═══════════════════════════════════════════════════════════ -->
+
+    <!-- Tailwind v4 CDN (browser build — supports @theme, @apply, @layer) -->
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+
+    <!-- eZWay Design Tokens + Components (CDN mode — mirrors src/ez.css exactly) -->
+    <style type="text/tailwindcss">
+      /* ============================================================
+         eZWay Design Tokens — mirrors src/input.css exactly.
+         Works directly with Tailwind CDN (no build step needed).
+         ============================================================ */
+
+      @theme {
+        /* ── Golden palette ── */
+        --color-golden-dk: #c9930a;
+        --color-golden-mid: #e6c153;
+        --color-golden-lt: #f5ea85;
+        --color-golden-text: #e3bb45;
+        --color-golden-glow: rgba(230, 193, 83, 0.15);
+        --color-golden-border: rgba(230, 193, 83, 0.22);
+
+        /* ── Dark backgrounds ── */
+        --color-ez-dark: #07090d;
+        --color-ez-dark2: #0e1118;
+        --color-ez-mid: #161d2b;
+        --color-ez-mid2: #1e2737;
+        --color-ez-surface: #232d40;
+
+        /* ── Neutrals ── */
+        --color-ez-border: rgba(255, 255, 255, 0.07);
+        --color-ez-muted: #8a94a8;
+        --color-ez-muted2: #5a6275;
+        --color-ez-white: #ffffff;
+        --color-ez-light: #f0f2f7;
+
+        /* ── Font ── */
+        --font-sans: "Poppins", sans-serif;
+
+        /* ── Fluid type scale (font-size + line-height) ── */
+        --text-ez-h1: clamp(48px, 10.5vw, 150px);
+        --text-ez-h1--line-height: clamp(62px, 13.2vw, 190px);
+        --text-ez-h2: clamp(32px, 5vw, 72px);
+        --text-ez-h2--line-height: clamp(40px, 6.25vw, 90px);
+        --text-ez-h3: clamp(28px, 4.2vw, 60px);
+        --text-ez-h3--line-height: clamp(36px, 5.4vw, 78px);
+        --text-ez-h4: clamp(24px, 3.3vw, 48px);
+        --text-ez-h4--line-height: clamp(32px, 4.3vw, 62px);
+        --text-ez-h5: clamp(20px, 2.5vw, 36px);
+        --text-ez-h5--line-height: clamp(26px, 3.2vw, 46px);
+        --text-ez-h6: clamp(16px, 1.7vw, 24px);
+        --text-ez-h6--line-height: clamp(22px, 2.2vw, 32px);
+        --text-ez-xxl: 24px;
+        --text-ez-xxl--line-height: 36px;
+        --text-ez-xl: 20px;
+        --text-ez-xl--line-height: 30px;
+        --text-ez-lg: 18px;
+        --text-ez-lg--line-height: 28px;
+        --text-ez-md: 16px;
+        --text-ez-md--line-height: 26px;
+        --text-ez-sm: 14px;
+        --text-ez-sm--line-height: 22px;
+        --text-ez-xs: 12px;
+        --text-ez-xs--line-height: 18px;
+
+        /* ── Border radius ── */
+        --radius-ez: 8px;
+        --radius-ez-lg: 16px;
+        --radius-ez-xl: 24px;
+
+        /* ── Shadows ── */
+        --shadow-gold: 0 0 48px rgba(230, 193, 83, 0.18);
+        --shadow-card: 0 24px 64px rgba(0, 0, 0, 0.55);
+        --shadow-nav:
+          0 1px 0 rgba(230, 193, 83, 0.15), 0 12px 40px rgba(0, 0, 0, 0.45);
+
+        /* ── Easing ── */
+        --ease-ez: cubic-bezier(0.4, 0, 0.2, 1);
+        --ease-ez-out: cubic-bezier(0, 0, 0.2, 1);
+        --ease-ez-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+        /* ── Breakpoints ── */
+        --breakpoint-xs: 480px;
+        --breakpoint-2xl: 1440px;
+      }
+
+      /* ── Gradient vars (can't live in @theme) ── */
+      @layer base {
+        :root {
+          --ez-golden: linear-gradient(
+            100deg,
+            #c9930a 0%,
+            #f5d870 40%,
+            #e6c153 70%,
+            #c9930a 100%
+          );
+          --ez-golden-shine: linear-gradient(
+            90deg,
+            #e7c255 0%,
+            #faf0a0 50%,
+            #e6c153 100%
+          );
+        }
+        html {
+          scroll-behavior: smooth;
+        }
+        body {
+          @apply font-sans bg-ez-dark text-ez-white antialiased overflow-x-hidden;
+          line-height: 1.65;
+        }
+        a {
+          @apply text-inherit no-underline;
+        }
+        ul {
+          list-style: none;
+        }
+      }
+
+      /* ── Reusable component classes ── */
+      @layer components {
+        /* Gradient text */
+        .ez-gold-text {
+          background: var(--ez-golden-shine);
+          -webkit-background-clip: text;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+        }
+
+        /* Heading scale */
+        .ez-h-1 {
+          @apply text-ez-h1  font-bold text-ez-white;
+          letter-spacing: -0.035em;
+        }
+        .ez-h-2 {
+          @apply text-ez-h2 font-bold text-ez-white;
+          letter-spacing: -0.025em;
+        }
+        .ez-h-3 {
+          @apply text-ez-h3 font-medium text-ez-white;
+          letter-spacing: -0.02em;
+        }
+        .ez-h-4 {
+          @apply text-ez-h4 font-semibold text-ez-white;
+          letter-spacing: -0.015em;
+        }
+        .ez-h-5 {
+          @apply text-ez-h5 font-semibold text-ez-white;
+          letter-spacing: -0.01em;
+        }
+        .ez-h-6 {
+          @apply text-ez-h6 font-semibold text-ez-white;
+        }
+
+        /* Text scale */
+        .ez-text-xxl {
+          @apply text-ez-xxl font-normal text-ez-muted;
+        }
+        .ez-text-xl {
+          @apply text-ez-xl  font-normal text-ez-muted;
+        }
+        .ez-text-lg {
+          @apply text-ez-lg  font-normal text-ez-muted;
+        }
+        .ez-text-md {
+          @apply text-ez-md  font-normal text-ez-muted;
+        }
+        .ez-text-sm {
+          @apply text-ez-sm  font-normal text-ez-muted;
+        }
+        .ez-text-xs {
+          @apply text-ez-xs  font-normal text-ez-muted2;
+        }
+        .ez-text-gold {
+          @apply text-golden-text;
+        }
+
+        /* Surfaces */
+        .ez-glass {
+          @apply bg-ez-dark/80 backdrop-blur-xl border border-ez-border;
+        }
+        .ez-card {
+          @apply bg-ez-surface rounded-[var(--radius-ez-lg)] border border-ez-border shadow-card;
+        }
+        .ez-glow-border {
+          @apply border border-golden-border shadow-gold;
+        }
+
+        /* Button base */
+        .ez-btn {
+          @apply inline-flex items-center gap-2 font-semibold rounded-[var(--radius-ez)]
+                 transition-all duration-200 cursor-pointer select-none whitespace-nowrap;
+          padding: 12px 28px;
+          font-size: var(--text-ez-md);
+        }
+        .ez-btn--gold {
+          background: var(--ez-golden);
+          @apply text-ez-dark font-bold shadow-gold
+                 hover:shadow-[0_0_64px_rgba(230,193,83,0.35)] hover:-translate-y-0.5;
+        }
+        .ez-btn--outline {
+          @apply bg-transparent text-golden-text border border-golden-border
+                 hover:bg-golden-glow hover:border-golden-mid hover:-translate-y-0.5;
+        }
+        .ez-btn--dark {
+          @apply bg-ez-mid text-ez-white border border-ez-border
+                 hover:border-golden-border hover:bg-ez-mid2
+                 hover:text-golden-text hover:-translate-y-0.5;
+        }
+        .ez-btn--sm {
+          @apply text-ez-sm;
+          padding: 8px 18px;
+        }
+        .ez-btn--lg {
+          @apply text-ez-h6;
+          padding: 16px 36px;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="min-h-screen">
+    <!-- ─────────────────────────────────────────────────────────
+         TOP BAR
+    ───────────────────────────────────────────────────────────── -->
+    <header
+      class="sticky top-0 z-50 ez-glass border-b border-golden-border/30 px-8 py-4 flex items-center justify-between"
+    >
+      <div class="flex items-baseline gap-0.5">
+        <span
+          class="ez-gold-text font-extrabold italic text-[24px] leading-none"
+          >ez</span
+        >
+        <span class="font-bold text-ez-white text-[24px] leading-none"
+          >Way</span
+        >
+        <span
+          class="ml-3 text-ez-xs font-semibold tracking-[0.2em] uppercase text-golden-mid"
+          >Design System</span
+        >
+      </div>
+      <span class="text-ez-xs text-ez-muted2 font-mono"
+        >Tailwind v4 · CDN mode</span
+      >
+    </header>
+
+    <main class="max-w-[1200px] mx-auto px-6 py-16 space-y-24">
+      <!-- ── Colors ── -->
+      <section>
+        <h2 class="ez-h-4 mb-2">Color Palette</h2>
+        <p class="ez-text-md mb-8">
+          All
+          <code
+            class="text-golden-text text-[13px] bg-ez-surface px-1.5 py-0.5 rounded"
+            >--color-*</code
+          >
+          tokens available as Tailwind utilities.
+        </p>
+
+        <div class="space-y-6">
+          <!-- Golden -->
+          <div>
+            <p class="ez-text-xs uppercase tracking-widest mb-3 text-ez-muted2">
+              Golden
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <div class="flex flex-col items-center gap-2">
+                <div
+                  class="w-16 h-16 rounded-[var(--radius-ez)] bg-golden-dk shadow-gold"
+                ></div>
+                <span class="text-ez-xs text-ez-muted2">dk<br />#c9930a</span>
+              </div>
+              <div class="flex flex-col items-center gap-2">
+                <div
+                  class="w-16 h-16 rounded-[var(--radius-ez)]"
+                  style="background: var(--ez-golden)"
+                ></div>
+                <span class="text-ez-xs text-ez-muted2">gradient</span>
+              </div>
+              <div class="flex flex-col items-center gap-2">
+                <div
+                  class="w-16 h-16 rounded-[var(--radius-ez)] bg-golden-mid"
+                ></div>
+                <span class="text-ez-xs text-ez-muted2">mid<br />#e6c153</span>
+              </div>
+              <div class="flex flex-col items-center gap-2">
+                <div
+                  class="w-16 h-16 rounded-[var(--radius-ez)] bg-golden-lt"
+                ></div>
+                <span class="text-ez-xs text-ez-muted2">lt<br />#f5ea85</span>
+              </div>
+              <div class="flex flex-col items-center gap-2">
+                <div
+                  class="w-16 h-16 rounded-[var(--radius-ez)] bg-golden-text"
+                ></div>
+                <span class="text-ez-xs text-ez-muted2">text<br />#e3bb45</span>
+              </div>
+              <div class="flex flex-col items-center gap-2">
+                <div
+                  class="w-16 h-16 rounded-[var(--radius-ez)] bg-golden-glow border border-golden-border"
+                ></div>
+                <span class="text-ez-xs text-ez-muted2">glow</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dark -->
+          <div>
+            <p class="ez-text-xs uppercase tracking-widest mb-3 text-ez-muted2">
+              Dark Backgrounds
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <div class="flex flex-col items-center gap-2">
+                <div
+                  class="w-16 h-16 rounded-[var(--radius-ez)] bg-ez-dark border border-ez-border"
+                ></div>
+                <span class="text-ez-xs text-ez-muted2">dark<br />#07090d</span>
+              </div>
+              <div class="flex flex-col items-center gap-2">
+                <div
+                  class="w-16 h-16 rounded-[var(--radius-ez)] bg-ez-dark2 border border-ez-border"
+                ></div>
+                <span class="text-ez-xs text-ez-muted2"
+                  >dark2<br />#0e1118</span
+                >
+              </div>
+              <div class="flex flex-col items-center gap-2">
+                <div
+                  class="w-16 h-16 rounded-[var(--radius-ez)] bg-ez-mid border border-ez-border"
+                ></div>
+                <span class="text-ez-xs text-ez-muted2">mid<br />#161d2b</span>
+              </div>
+              <div class="flex flex-col items-center gap-2">
+                <div
+                  class="w-16 h-16 rounded-[var(--radius-ez)] bg-ez-mid2 border border-ez-border"
+                ></div>
+                <span class="text-ez-xs text-ez-muted2">mid2<br />#1e2737</span>
+              </div>
+              <div class="flex flex-col items-center gap-2">
+                <div
+                  class="w-16 h-16 rounded-[var(--radius-ez)] bg-ez-surface border border-ez-border"
+                ></div>
+                <span class="text-ez-xs text-ez-muted2"
+                  >surface<br />#232d40</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Neutrals -->
+          <div>
+            <p class="ez-text-xs uppercase tracking-widest mb-3 text-ez-muted2">
+              Neutrals
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <div class="flex flex-col items-center gap-2">
+                <div
+                  class="w-16 h-16 rounded-[var(--radius-ez)] bg-ez-white"
+                ></div>
+                <span class="text-ez-xs text-ez-muted2">white</span>
+              </div>
+              <div class="flex flex-col items-center gap-2">
+                <div
+                  class="w-16 h-16 rounded-[var(--radius-ez)] bg-ez-light"
+                ></div>
+                <span class="text-ez-xs text-ez-muted2">light</span>
+              </div>
+              <div class="flex flex-col items-center gap-2">
+                <div
+                  class="w-16 h-16 rounded-[var(--radius-ez)] bg-ez-muted"
+                ></div>
+                <span class="text-ez-xs text-ez-muted2"
+                  >muted<br />#8a94a8</span
+                >
+              </div>
+              <div class="flex flex-col items-center gap-2">
+                <div
+                  class="w-16 h-16 rounded-[var(--radius-ez)] bg-ez-muted2"
+                ></div>
+                <span class="text-ez-xs text-ez-muted2"
+                  >muted2<br />#5a6275</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Typography ── -->
+      <section>
+        <h2 class="ez-h-4 mb-2">Typography</h2>
+        <p class="ez-text-md mb-10">
+          Headings are fluid (clamp). Body text uses fixed px values.
+        </p>
+
+        <div class="space-y-6 border-l-2 border-golden-border pl-6">
+          <div>
+            <span class="text-ez-xs text-ez-muted2 font-mono mb-1 block"
+              >.ez-h-1 · 48px</span
+            >
+            <p class="ez-h-1">Golden Luxury</p>
+          </div>
+          <div>
+            <span class="text-ez-xs text-ez-muted2 font-mono mb-1 block"
+              >.ez-h-2 · 32px</span
+            >
+            <p class="ez-h-2" >
+              We Build Your Business
+            </p>
+          </div>
+          <div>
+            <span class="text-ez-xs text-ez-muted2 font-mono mb-1 block"
+              >.ez-h-3 · 28px</span
+            >
+            <p class="ez-h-3" >
+              The eZWay Promotions
+            </p>
+          </div>
+          <div>
+            <span class="text-ez-xs text-ez-muted2 font-mono mb-1 block"
+              >.ez-h-4 · 24px</span
+            >
+            <p class="ez-h-4">
+              Section Heading Level Four
+            </p>
+          </div>
+          <div>
+            <span class="text-ez-xs text-ez-muted2 font-mono mb-1 block"
+              >.ez-h-5 · 20px</span
+            >
+            <p class="ez-h-5" >
+              Sub-section heading five
+            </p>
+          </div>
+          <div>
+            <span class="text-ez-xs text-ez-muted2 font-mono mb-1 block"
+              >.ez-h-6 · 16px</span
+            >
+            <p class="ez-h-6" >
+              Small heading six
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-10 space-y-4 border-l-2 border-ez-border pl-6">
+          <div>
+            <span class="text-ez-xs text-ez-muted2 font-mono mb-1 block"
+              >.ez-text-xxl · 24px</span
+            >
+            <p class="ez-text-xxl">
+              Body copy at extra-extra-large scale for lead paragraphs.
+            </p>
+          </div>
+          <div>
+            <span class="text-ez-xs text-ez-muted2 font-mono mb-1 block"
+              >.ez-text-xl · 20px</span
+            >
+            <p class="ez-text-xl">
+              Extra-large body copy for introductory sections.
+            </p>
+          </div>
+          <div>
+            <span class="text-ez-xs text-ez-muted2 font-mono mb-1 block"
+              >.ez-text-lg · 18px</span
+            >
+            <p class="ez-text-lg">
+              Large body copy for comfortable reading in cards.
+            </p>
+          </div>
+          <div>
+            <span class="text-ez-xs text-ez-muted2 font-mono mb-1 block"
+              >.ez-text-md · 16px &nbsp;(base)</span
+            >
+            <p class="ez-text-md">
+              Medium body copy — the default paragraph size.
+            </p>
+          </div>
+          <div>
+            <span class="text-ez-xs text-ez-muted2 font-mono mb-1 block"
+              >.ez-text-sm · 14px</span
+            >
+            <p class="ez-text-sm">
+              Small text for labels, captions, and meta information.
+            </p>
+          </div>
+          <div>
+            <span class="text-ez-xs text-ez-muted2 font-mono mb-1 block"
+              >.ez-text-xs · 12px</span
+            >
+            <p class="ez-text-xs">
+              Extra-small for legal, tooltips, and fine print.
+            </p>
+          </div>
+        </div>
+
+        <!-- Gold text utility -->
+        <div class="mt-10">
+          <span class="text-ez-xs text-ez-muted2 font-mono mb-2 block"
+            >.ez-gold-text (gradient clip)</span
+          >
+          <p class="ez-h-2 ez-gold-text">The eZWay</p>
+        </div>
+      </section>
+
+      <!-- ── Buttons ── -->
+      <section>
+        <h2 class="ez-h-4 mb-2">Buttons</h2>
+        <p class="ez-text-md mb-10">
+          All variants + sizes. Hover states are live.
+        </p>
+
+        <!-- Variants -->
+        <div class="space-y-6">
+          <div>
+            <p class="ez-text-xs uppercase tracking-widest text-ez-muted2 mb-4">
+              Variants
+            </p>
+            <div class="flex flex-wrap gap-4 items-center">
+              <button class="ez-btn ez-btn--gold">
+                Get Started <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+              <button class="ez-btn ez-btn--outline">
+                Learn More <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+              <button class="ez-btn ez-btn--dark">
+                <i data-lucide="layout-grid" class="w-4 h-4"></i> View All
+              </button>
+            </div>
+          </div>
+
+          <!-- Sizes -->
+          <div>
+            <p class="ez-text-xs uppercase tracking-widest text-ez-muted2 mb-4">
+              Sizes (--gold variant)
+            </p>
+            <div class="flex flex-wrap gap-4 items-center">
+              <button class="ez-btn ez-btn--gold ez-btn--sm">Small</button>
+              <button class="ez-btn ez-btn--gold">Default</button>
+              <button class="ez-btn ez-btn--gold ez-btn--lg">Large</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Surfaces ── -->
+      <section>
+        <h2 class="ez-h-4 mb-2">Surfaces</h2>
+        <p class="ez-text-md mb-10">Card, glass, and glow-border patterns.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Card -->
+          <div class="ez-card p-6">
+            <div
+              class="w-10 h-10 rounded-[var(--radius-ez)] bg-golden-glow border border-golden-border flex items-center justify-center mb-4"
+            >
+              <i data-lucide="layers" class="w-4 h-4 text-golden-text"></i>
+            </div>
+            <p class="ez-h-6 mb-2">.ez-card</p>
+            <p class="ez-text-sm">
+              Dark surface card with subtle border. Base for all component
+              cards.
+            </p>
+          </div>
+
+          <!-- Glass -->
+          <div class="ez-glass rounded-[var(--radius-ez-lg)] p-6">
+            <div
+              class="w-10 h-10 rounded-[var(--radius-ez)] bg-ez-surface border border-ez-border flex items-center justify-center mb-4"
+            >
+              <i data-lucide="droplets" class="w-4 h-4 text-ez-muted"></i>
+            </div>
+            <p class="ez-h-6 mb-2">.ez-glass</p>
+            <p class="ez-text-sm">
+              Glassmorphism panel — dark/80 backdrop blur. Used for nav, modals.
+            </p>
+          </div>
+
+          <!-- Glow border -->
+          <div
+            class="ez-glow-border rounded-[var(--radius-ez-lg)] p-6 bg-ez-mid"
+          >
+            <div
+              class="w-10 h-10 rounded-[var(--radius-ez)] bg-golden-glow border border-golden-border flex items-center justify-center mb-4"
+            >
+              <i data-lucide="sparkles" class="w-4 h-4 text-golden-text"></i>
+            </div>
+            <p class="ez-h-6 mb-2">.ez-glow-border</p>
+            <p class="ez-text-sm">
+              Golden border + shadow-gold glow. Used for featured or highlighted
+              states.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Tailwind Utilities Demo ── -->
+      <section>
+        <h2 class="ez-h-4 mb-2">Tailwind Utilities in Action</h2>
+        <p class="ez-text-md mb-10">
+          Composing layouts directly with atomic classes + custom tokens.
+        </p>
+
+        <!-- Stat bar -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+          <div
+            class="bg-ez-surface border border-ez-border rounded-[var(--radius-ez-lg)] p-5 text-center"
+          >
+            <p class="text-golden-mid font-bold text-ez-h4">500+</p>
+            <p class="ez-text-sm mt-1">Clients</p>
+          </div>
+          <div
+            class="bg-ez-surface border border-ez-border rounded-[var(--radius-ez-lg)] p-5 text-center"
+          >
+            <p class="text-golden-mid font-bold text-ez-h4">98%</p>
+            <p class="ez-text-sm mt-1">Satisfaction</p>
+          </div>
+          <div
+            class="bg-ez-surface border border-ez-border rounded-[var(--radius-ez-lg)] p-5 text-center"
+          >
+            <p class="text-golden-mid font-bold text-ez-h4">12+</p>
+            <p class="ez-text-sm mt-1">Years</p>
+          </div>
+          <div
+            class="bg-ez-surface border border-ez-border rounded-[var(--radius-ez-lg)] p-5 text-center"
+          >
+            <p class="text-golden-mid font-bold text-ez-h4">24/7</p>
+            <p class="ez-text-sm mt-1">Support</p>
+          </div>
+        </div>
+
+        <!-- Badge row -->
+        <div class="flex flex-wrap gap-3">
+          <span
+            class="inline-flex items-center gap-1.5 bg-golden-glow border border-golden-border text-golden-text rounded-full px-4 py-1.5 text-ez-sm font-medium"
+          >
+            <i data-lucide="check-circle" class="w-3 h-3"></i> Featured
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 bg-ez-surface border border-ez-border text-ez-muted rounded-full px-4 py-1.5 text-ez-sm font-medium"
+          >
+            Branding
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 bg-ez-surface border border-ez-border text-ez-muted rounded-full px-4 py-1.5 text-ez-sm font-medium"
+          >
+            Social Media
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 bg-ez-surface border border-ez-border text-ez-muted rounded-full px-4 py-1.5 text-ez-sm font-medium"
+          >
+            Web Design
+          </span>
+        </div>
+      </section>
+
+      <!-- ── Token Reference ── -->
+      <section>
+        <h2 class="ez-h-4 mb-2">Token Quick Reference</h2>
+        <p class="ez-text-md mb-8">
+          Copy-paste class names for use in any HTML file that loads this
+          system.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-ez-sm font-mono">
+          <div
+            class="bg-ez-surface border border-ez-border rounded-[var(--radius-ez-lg)] p-5 space-y-1.5"
+          >
+            <p
+              class="ez-text-xs uppercase tracking-widest text-ez-muted2 mb-3 font-sans"
+            >
+              Color utilities
+            </p>
+            <p class="text-golden-text">
+              text-golden-dk / mid / lt / text / glow / border
+            </p>
+            <p class="text-ez-muted">
+              text-ez-dark / dark2 / mid / mid2 / surface
+            </p>
+            <p class="text-ez-muted">
+              text-ez-muted · text-ez-muted2 · text-ez-white
+            </p>
+            <p class="text-ez-muted">bg-* · border-* — same token names</p>
+          </div>
+          <div
+            class="bg-ez-surface border border-ez-border rounded-[var(--radius-ez-lg)] p-5 space-y-1.5"
+          >
+            <p
+              class="ez-text-xs uppercase tracking-widest text-ez-muted2 mb-3 font-sans"
+            >
+              Typography utilities
+            </p>
+            <p class="text-ez-muted">text-ez-h1 · h2 · h3 · h4 · h5 · h6</p>
+            <p class="text-ez-muted">text-ez-xxl · xl · lg · md · sm · xs</p>
+            <p class="text-ez-muted">Components: .ez-h-1 … .ez-h-6</p>
+            <p class="text-ez-muted">
+              .ez-text-xxl … .ez-text-xs · .ez-gold-text
+            </p>
+          </div>
+          <div
+            class="bg-ez-surface border border-ez-border rounded-[var(--radius-ez-lg)] p-5 space-y-1.5"
+          >
+            <p
+              class="ez-text-xs uppercase tracking-widest text-ez-muted2 mb-3 font-sans"
+            >
+              Spacing / Shape
+            </p>
+            <p class="text-ez-muted">
+              rounded-[var(--radius-ez)] · rounded-[var(--radius-ez-lg)] · xl
+            </p>
+            <p class="text-ez-muted">shadow-gold · shadow-card · shadow-nav</p>
+            <p class="text-ez-muted">ease-ez · ease-ez-out · ease-ez-bounce</p>
+          </div>
+          <div
+            class="bg-ez-surface border border-ez-border rounded-[var(--radius-ez-lg)] p-5 space-y-1.5"
+          >
+            <p
+              class="ez-text-xs uppercase tracking-widest text-ez-muted2 mb-3 font-sans"
+            >
+              Components
+            </p>
+            <p class="text-ez-muted">
+              .ez-btn, .ez-btn--gold, --outline, --dark
+            </p>
+            <p class="text-ez-muted">.ez-btn--sm · .ez-btn--lg</p>
+            <p class="text-ez-muted">.ez-card · .ez-glass · .ez-glow-border</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer
+      class="border-t border-ez-border mt-24 px-8 py-8 flex items-center justify-between"
+    >
+      <p class="ez-text-xs text-ez-muted2">eZWay Design System · Tailwind v4</p>
+      <p class="ez-text-xs text-ez-muted2">
+        Source: <code class="text-golden-text">src/ez.css</code> · Build:
+        <code class="text-golden-text">npm run dev</code> →
+        <code class="text-golden-text">dist/ez.css</code>
+      </p>
+    </footer>
+
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
