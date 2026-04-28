@@ -3,8 +3,11 @@
   "version": "1.0.0",
   "description": "eZWay Design System — Tailwind v4 CSS source",
   "scripts": {
-    "dev": "npx @tailwindcss/cli -i ./src/ez.css -o ./dist/ez.css --watch",
-    "build": "npx @tailwindcss/cli -i ./src/ez.css -o ./dist/ez.css --minify"
+    "build": "npm run build:home && npm run build:about",
+    "build:home": "npx @tailwindcss/cli -i ./src/home.css -o ./dist/home.css --minify",
+    "build:about": "npx @tailwindcss/cli -i ./src/about.css -o ./dist/about.css --minify",
+    "dev:home": "npx @tailwindcss/cli -i ./src/home.css -o ./dist/home.css --watch",
+    "dev:about": "npx @tailwindcss/cli -i ./src/about.css -o ./dist/about.css --watch"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.1.0"

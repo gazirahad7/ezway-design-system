@@ -1,0 +1,16 @@
+/* ================================================================
+   eZWay — About Page Entry
+   BUILD:  npm run build:about  →  dist/about.css
+   WATCH:  npm run dev:about
+   ================================================================ */
+
+@import "tailwindcss";
+@import "./_ez-base.css";
+
+@source "../about.html";
+
+/* ── About-page specific components (add below) ── */
+
+body {
+  background-color: red !important;
+}

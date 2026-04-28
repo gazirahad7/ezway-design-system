@@ -1,0 +1,12 @@
+/* ================================================================
+   eZWay — Home Page Entry
+   BUILD:  npm run build:home  →  dist/home.css
+   WATCH:  npm run dev:home
+   ================================================================ */
+
+@import "tailwindcss";
+@import "./_ez-base.css";
+
+@source "../home.html";
+
+/* ── Home-page specific components (add below) ── */

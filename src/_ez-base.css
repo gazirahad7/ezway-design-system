@@ -1,22 +1,10 @@
 /* ================================================================
-   eZWay Design System — Source CSS
+   eZWay Design System — Shared Base
    ----------------------------------------------------------------
-   Single source of truth for all design tokens + components.
-
-   BUILD:   npm run build   →  dist/ez.css  (minified, tree-shaken)
-   WATCH:   npm run dev     →  dist/ez.css  (live, for any HTML page)
-   WP USE:  wp_enqueue_style('ezway', get_template_directory_uri()
-              . '/assets/css/ez.css');
-
-   Tailwind v4 — config is pure CSS (@theme), no tailwind.config.js
+   DO NOT import tailwindcss here. This partial is imported by
+   each page-specific entry point (ez.css, about.css, etc.).
+   No @source directives here — each entry point sets its own.
    ================================================================ */
-
-@import "tailwindcss";
-
-/* ── Tell the CLI where to scan for class names ── */
-@source "../index.html";
-@source "../*.html";
-@source "../pages/**/*.html";
 
 /* ================================================================
    DESIGN TOKENS  (@theme → Tailwind utility classes auto-generated)
@@ -137,8 +125,7 @@
 }
 
 /* ================================================================
-   COMPONENT CLASSES
-   Add new shared components here — available on every page.
+   SHARED COMPONENT CLASSES
    ================================================================ */
 
 @layer components {
